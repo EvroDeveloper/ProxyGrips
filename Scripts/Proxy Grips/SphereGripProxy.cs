@@ -3,6 +3,7 @@ using SLZ.Marrow;
 
 namespace GripProxy.Grips
 {
+    [AddComponentMenu("MarrowSDK/Grips/Sphere Grip (Proxy)")]
     public class SphereGripProxy : GripProxy<SphereGrip>
     {
         [Space(10)]

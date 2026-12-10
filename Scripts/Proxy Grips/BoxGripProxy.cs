@@ -4,6 +4,7 @@ using System;
 
 namespace GripProxy.Grips
 {
+    [AddComponentMenu("MarrowSDK/Grips/Box Grip (Proxy)")]
     public class BoxGripProxy : GripProxy<BoxGrip>
     {
         [Space(10)]

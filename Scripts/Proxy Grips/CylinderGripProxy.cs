@@ -3,6 +3,7 @@ using SLZ.Marrow;
 
 namespace GripProxy.Grips
 {
+    [AddComponentMenu("MarrowSDK/Grips/Cylinder Grip (Proxy)")]
     public class CylinderGripProxy : GripProxy<CylinderGrip>
     {
         [Space(10)]
