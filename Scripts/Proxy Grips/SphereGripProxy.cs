@@ -6,7 +6,6 @@ namespace GripProxy.Grips
     [AddComponentMenu("MarrowSDK/Grips/Sphere Grip (Proxy)")]
     public class SphereGripProxy : GripProxy<SphereGrip>
     {
-        [Space(10)]
         [Header("Required Settings")]
         public SphereCollider sphereCollider;
 

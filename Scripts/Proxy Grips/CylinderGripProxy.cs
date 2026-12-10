@@ -6,7 +6,6 @@ namespace GripProxy.Grips
     [AddComponentMenu("MarrowSDK/Grips/Cylinder Grip (Proxy)")]
     public class CylinderGripProxy : GripProxy<CylinderGrip>
     {
-        [Space(10)]
         [Header("Required Settings")]
         public CapsuleCollider capsuleCollider;
 
