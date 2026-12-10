@@ -21,22 +21,26 @@ namespace GripProxy.Grips
             capCol.direction = capsuleCollider.direction;
             capCol.isTrigger = true;
 
-            Transform target = new GameObject("target").transform;
-            target.SetParent(createdGrip.transform);
-            target.SetLocalPositionAndRotation(capCol.center, Quaternion.identity);
+            if(createdGrip.targetTransform == null)
+            {
+                Transform target = new GameObject("target").transform;
+                target.SetParent(createdGrip.transform);
+                createdGrip.targetTransform = target;
+            }
+
+            createdGrip.targetTransform.SetLocalPositionAndRotation(capCol.center, Quaternion.identity);
+
             switch (capCol.direction)
             {
                 case 0:
-                target.localEulerAngles = new Vector3(270f, 0f, 90f);
+                createdGrip.targetTransform.localEulerAngles = new Vector3(270f, 0f, 90f);
                 break;
                 case 1:
-                target.localEulerAngles = new Vector3(90f, 0f, 0f);
+                createdGrip.targetTransform.localEulerAngles = new Vector3(90f, 0f, 0f);
                 break;
             }
 
             DefaultSetupTargetGrip(createdGrip, FindHandPose("CylinderGripLarge"));
-
-            createdGrip.targetTransform = target;
 
             createdGrip.radius = capsuleCollider.radius;
             createdGrip.limit = capsuleCollider.height / 2f;

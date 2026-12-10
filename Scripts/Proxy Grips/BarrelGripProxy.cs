@@ -1,5 +1,6 @@
 using UnityEngine;
 using SLZ.Marrow;
+using UnityEditor;
 
 namespace GripProxy.Grips
 {
@@ -23,7 +24,12 @@ namespace GripProxy.Grips
 
             DefaultSetupTargetGrip(createdGrip, FindHandPose("HalfCylinder"));
 
-            createdGrip.CapsuleCollider = capCol;
+            //dingus
+            SerializedObject serObj = new SerializedObject(createdGrip);
+            SerializedProperty CapsuleColliderProperty = serObj.FindProperty("_capsuleCollider");
+            CapsuleColliderProperty.objectReferenceValue = capCol;
+            serObj.ApplyModifiedProperties();
+
             createdGrip.ringThickness = 0.02f;
             createdGrip.ringHandPose = FindHandPose("BoxSandwichGrip");
             createdGrip.ringMinBreakForce = float.PositiveInfinity;

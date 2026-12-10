@@ -19,13 +19,16 @@ namespace GripProxy.Grips
             triggerSphere.radius = sphereCollider.radius;
             triggerSphere.isTrigger = true;
 
-            Transform target = new GameObject("target").transform;
-            target.SetParent(createdGrip.transform);
-            target.SetLocalPositionAndRotation(sphereCollider.center, Quaternion.identity);
+            if(createdGrip.targetTransform == null)
+            {
+                Transform target = new GameObject("target").transform;
+                target.SetParent(createdGrip.transform);
+                createdGrip.targetTransform = target;
+            }
+            createdGrip.targetTransform.SetLocalPositionAndRotation(sphereCollider.center, Quaternion.identity);
 
             DefaultSetupTargetGrip(createdGrip, FindHandPose("SphereGrip"));
 
-            createdGrip.targetTransform = target;
             createdGrip.radius = sphereCollider.radius * sphereCollider.transform.localScale.x;
 
             createdGrip.autoConfigure = true;
