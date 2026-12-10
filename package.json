@@ -1,0 +1,10 @@
+{
+  "name": "com.evrodev.grip-proxy",
+  "version": "1.0.0",
+  "displayName": "Grip Proxy",
+  "description": "Small helper scripts for easily making Grips. Based on SLZ's scrapped implementation of Grip Proxy scripts",
+  "author": {
+    "name": "EvroDev"
+  },
+  "unity": "2021.3"
+}

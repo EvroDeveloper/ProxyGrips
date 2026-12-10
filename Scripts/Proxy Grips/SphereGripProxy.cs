@@ -1,0 +1,36 @@
+using UnityEngine;
+using SLZ.Marrow;
+
+namespace GripProxy.Grips
+{
+    public class SphereGripProxy : GripProxy<SphereGrip>
+    {
+        [Space(10)]
+        [Header("Required Settings")]
+        public SphereCollider sphereCollider;
+
+        protected override string gripName => "sph_grip";
+        protected override Collider Collider => sphereCollider;
+
+        public override void SetupGrip(SphereGrip createdGrip)
+        {
+            SphereCollider triggerSphere = createdGrip.gameObject.AddComponent<SphereCollider>();
+            triggerSphere.center = sphereCollider.center;
+            triggerSphere.radius = sphereCollider.radius;
+            triggerSphere.isTrigger = true;
+
+            Transform target = new GameObject("target").transform;
+            target.SetParent(createdGrip.transform);
+            target.SetLocalPositionAndRotation(sphereCollider.center, Quaternion.identity);
+
+            DefaultSetupTargetGrip(createdGrip, FindHandPose("SphereGrip"));
+
+            createdGrip.targetTransform = target;
+            createdGrip.radius = sphereCollider.radius * sphereCollider.transform.localScale.x;
+
+            createdGrip.autoConfigure = true;
+            createdGrip.dynamicFriction = 0.7f;
+            createdGrip.staticFriction = 0.9f;
+        }
+    }
+}
