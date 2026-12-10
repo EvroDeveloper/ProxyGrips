@@ -96,6 +96,7 @@ namespace GripProxy.Grips
         
         protected HandPose FindHandPose(string handPoseName)
         {
+#if UNITY_EDITOR
             string[] searchResult = AssetDatabase.FindAssets("t:handpose " + handPoseName);
             foreach(string guid in searchResult)
             {
@@ -105,6 +106,7 @@ namespace GripProxy.Grips
                 if(path.Contains("Data/HandPose")) return handPose;
             }
             // none were found in Data/HandPose type folder
+#endif
             return null;
         }
     }
