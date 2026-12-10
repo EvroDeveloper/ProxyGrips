@@ -25,10 +25,12 @@ namespace GripProxy.Grips
             DefaultSetupTargetGrip(createdGrip, FindHandPose("HalfCylinder"));
 
             //dingus
+#if UNITY_EDITOR
             SerializedObject serObj = new SerializedObject(createdGrip);
             SerializedProperty CapsuleColliderProperty = serObj.FindProperty("_capsuleCollider");
             CapsuleColliderProperty.objectReferenceValue = capCol;
             serObj.ApplyModifiedProperties();
+#endif
 
             createdGrip.ringThickness = 0.02f;
             createdGrip.ringHandPose = FindHandPose("BoxSandwichGrip");
